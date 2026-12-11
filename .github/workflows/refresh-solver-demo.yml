@@ -31,7 +31,7 @@ jobs:
           from pathlib import Path
           import nbformat
           from nbclient import NotebookClient
-          path = Path("notebooks/Solver Demo.ipynb")
+          path = Path("notebooks/Historical Benchmark.ipynb")
           notebook = nbformat.read(path, as_version=4)
           client = NotebookClient(notebook, timeout=2400, kernel_name="python3", resources={"metadata": {"path": str(Path.cwd() / "notebooks")}})
           client.execute()
@@ -53,12 +53,12 @@ jobs:
             benchmark_results/solver_demo/fast_best_ihub_comparison.svg
             benchmark_results/solver_demo/fast_best_ihub_tornado.svg
             README.md
-            notebooks/Solver Demo.ipynb
+            notebooks/Historical Benchmark.ipynb
       - name: Commit refreshed benchmark to PR branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add notebooks/artifacts/benchmark_2000_best_vs_ihub.csv benchmark_results/solver_demo/fast_best_ihub_comparison.svg benchmark_results/solver_demo/fast_best_ihub_tornado.svg README.md 'notebooks/Solver Demo.ipynb'
+          git add notebooks/artifacts/benchmark_2000_best_vs_ihub.csv benchmark_results/solver_demo/fast_best_ihub_comparison.svg benchmark_results/solver_demo/fast_best_ihub_tornado.svg README.md 'notebooks/Historical Benchmark.ipynb'
           if ! git diff --cached --quiet; then
             git commit -m "Regenerate 2000-order Fast vs Best benchmark"
             git fetch origin "${{ github.ref_name }}"

@@ -1,0 +1,4 @@
+OrderId,OrderNo,Code,Length,Width,Height,Weight,Quantity,VerticalRotation
+900001,DEMO-001,SKU-A,180,120,60,0.8,3,1
+900001,DEMO-001,SKU-B,140,90,70,0.5,2,0
+900001,DEMO-001,SKU-C,100,80,50,0.3,2,1

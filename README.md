@@ -6,20 +6,9 @@ The package takes an order and carton catalogue, applies configurable packing ru
 
 ## Try the Solver Demo
 
-**Pick an order and inspect the packing recommendation.** The [interactive Solver Demo notebook](notebooks/Solver%20Demo.ipynb) loads the original sample order and its packing constraints, runs both **Fast** and **Best**, and places their recommendations alongside iHub's recorded result.
+**From CSV to validated carton recommendation.** The [Solver Demo notebook](notebooks/Solver%20Demo.ipynb) reads three synthetic files in [data/demo](data/demo): order lines, carton catalogue and packing policy. Run all cells to call the public `solve_order()` API once in Fast mode and once in Best mode, with logs and 3D visualization enabled. The notebook compares actual carton recommendations, proof status, solver time and full diagnostic call time.
 
-Open the notebook, run the setup cells, then change one value:
-
-```python
-# Compare one order against iHub.
-compare_order(428, visualize=True)
-```
-
-The demo shows the **number of cartons, selected carton types, fill limits, carton volume, runtime, and validation or proof status**. Set `visualize=True` to inspect the validated Best packing and its item positions.
-
-The demo runs the solver **only for the order you select**. The completed [2,000-order benchmark CSV](notebooks/artifacts/benchmark_2000_best_vs_ihub.csv) is loaded separately for the overall scorecard, so opening the notebook does not rerun the entire benchmark. iHub's historical answer is a comparison baseline, never an input to the solver.
-
-**[Open the Solver Demo →](notebooks/Solver%20Demo.ipynb)**
+For historical order comparisons and the 2,000-order benchmark, open the [Historical Benchmark notebook](notebooks/Historical%20Benchmark.ipynb). The saved benchmark CSV and its charts are unchanged. iHub's recorded answers remain a comparison baseline, never solver inputs.
 
 ---
 
@@ -363,7 +352,7 @@ The latest saved benchmark evaluates **2,000 orders** from v2. **183 iHub Box9 f
 
 Each non-equal order is counted once, against the first differing objective. A matching result means the **ranked carton objective** ties, not necessarily that carton types or item placements match. iHub's recorded recommendations are historical references, not independently verified three-dimensional packings.
 
-[Download the 2,000-order benchmark CSV](notebooks/artifacts/benchmark_2000_best_vs_ihub.csv) · [Open the executed Solver Demo](notebooks/Solver%20Demo.ipynb)
+[Download the 2,000-order benchmark CSV](notebooks/artifacts/benchmark_2000_best_vs_ihub.csv) · [Open the historical benchmark](notebooks/Historical%20Benchmark.ipynb)
 
 </details>
 
@@ -379,7 +368,7 @@ Each non-equal order is counted once, against the first differing objective. A m
 | [Research and literature](docs/solver-approach-and-literature.md) | Academic references and rationale for the chosen approach |
 | [Development datasets](data/raw/README.md) | v1/v2 schemas, carton catalogues and packing parameters ([change log](data/raw/CHANGELOG.md)) |
 | [Latency Comparison](notebooks/Latency%20Comparison.ipynb) | Saved Fast, Best and iHub latency charts across the same 2,000 orders; local solver runtime versus iHub service round trip |
-| [Solver Demo](notebooks/Solver%20Demo.ipynb) | Select any order, compare live Fast/Best against iHub, inspect 3D placements, and view the saved benchmark |
+| [Historical Benchmark](notebooks/Historical%20Benchmark.ipynb) | Select any order, compare live Fast/Best against iHub, inspect 3D placements, and view the saved benchmark |
 | [Solver Guardrail Simulation](notebooks/Simulated%20Rule%20Proof.ipynb) | Executable Config + Items + Boxes scenarios showing the real solver skipping cartons, choosing fallbacks, or rejecting orders when guardrails apply |
 
 Historical iHub carton choices are used only as reference results for evaluation. They are not passed into `solve_order()` and do not determine the solver recommendation.

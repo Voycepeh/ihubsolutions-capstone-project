@@ -1,11 +1,8 @@
 """Bounded HTTP demo for the maintained packing package; no packing logic here."""
 from __future__ import annotations
 
-import json
 import logging
-import os
 from pathlib import Path
-import subprocess
 import sys
 from threading import BoundedSemaphore
 from time import perf_counter
@@ -18,6 +15,10 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = Path(__file__).resolve().parent / "web"
+# The solver is a source package, not a separately installed distribution.
+sys.path.insert(0, str(ROOT / "src"))
+from bin_packing_3d import solve_order
+from bin_packing_3d.models import PackingError
 app = FastAPI(title="iHub 3D Packing Solver", version="1.0", description="Demo API for the maintained Fast and Best solver. Dimensions in mm, weight in kg.")
 app.mount("/assets", StaticFiles(directory=WEB), name="assets")
 slot = BoundedSemaphore(1)
@@ -132,33 +133,28 @@ def health():
 
 @app.post("/pack")
 def pack(request: PackRequest):
-    """Execute one mode in an isolated process with a hard 25-second wall limit."""
+    """Execute the maintained solver directly in memory; no subprocess or database."""
     if not slot.acquire(blocking=False):
         raise HTTPException(429, "Solver is busy. Try again shortly.")
     started = perf_counter()
     try:
-        env = dict(os.environ)
-        env["PYTHONPATH"] = str(ROOT / "src")
-        proc = subprocess.run(
-            [sys.executable, "-m", "deployment.worker"],
-            input=request.model_dump_json(),
-            text=True,
-            capture_output=True,
-            cwd=ROOT,
-            env=env,
-            timeout=25,
+        result = solve_order(
+            order={"OrderId": "DEMO", "OrderNo": "DEMO", "Items": [item.model_dump() for item in request.items]},
+            boxes=[box.model_dump() for box in request.boxes],
+            **request.config.model_dump(),
+            deterministic=True,
+            logs=False,
+            visualize=False,
         )
-        if proc.returncode:
-            log.error("Packing worker exited with status %s", proc.returncode)
-            raise HTTPException(500, "Solver execution failed.")
-        answer = json.loads(proc.stdout)
-        if "error" in answer:
-            raise HTTPException(422, answer["error"])
-        return {"mode": request.config.mode, "api_elapsed_ms": round((perf_counter()-started)*1000, 2), "result": answer["result"]}
-    except subprocess.TimeoutExpired:
-        raise HTTPException(504, "Demo execution exceeded 25 seconds. Reduce item count or search budget.")
-    except (OSError, json.JSONDecodeError):
-        log.exception("Worker could not return valid JSON")
+        return {
+            "mode": request.config.mode,
+            "api_elapsed_ms": round((perf_counter() - started) * 1000, 2),
+            "result": result.to_dict(),
+        }
+    except (PackingError, ValueError) as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except Exception:
+        log.exception("Packing execution failed")
         raise HTTPException(500, "Solver execution failed.")
     finally:
         slot.release()

@@ -1,6 +1,6 @@
 # iHub Solver Playground
 
-A browser-based demonstration of the final packing solver. The application serves a static HTML/CSS/JavaScript interface and a FastAPI endpoint from the same origin. It calls the maintained `bin_packing_3d.solve_order()` without changing the engine, duplicating rules, or relying on historical answers.
+A browser-based demonstration of the final packing solver. The same-origin HTML/CSS/JavaScript interface and FastAPI endpoint are hosted together as a Vercel Python function. Each request calls the maintained `bin_packing_3d.solve_order()` directly in memory, without duplicating packing rules, modifying the engine, running a separate service, or storing input data.
 
 ## Features
 
@@ -10,9 +10,23 @@ A browser-based demonstration of the final packing solver. The application serve
 4. Rotate the 3D packing view, switch cartons and inspect actual request/response JSON.
 5. Use interactive OpenAPI documentation at `/docs`.
 
+## Deploy to Vercel
+
+The repository includes `pyproject.toml` specifying the Vercel entrypoint, Python 3.12 (compatible with the pinned OR-Tools release), and only the runtime dependencies required by the playground. Existing notebook dependencies in the root `requirements.txt` are unchanged.
+
+1. Sign in at [Vercel](https://vercel.com/new), import the GitHub repository.
+2. Select the repository root as the Root Directory and FastAPI as the framework preset if prompted. Vercel detects `deployment.app:app` from `pyproject.toml`.
+3. Keep default build settings; do not set a custom install, build or output directory. No environment variables or secrets are needed.
+4. Deploy the PR branch as a preview to validate both solver modes before merging. Use `main` for production deployment after review.
+5. Open the assigned HTTPS URL at `/`; Swagger is at `/docs` and health check at `/health`.
+
+`vercel.json` sets a 30-second maximum function duration and excludes benchmark data, notebooks, reports and tests from the function bundle. Vercel invokes Python on demand and may reuse warm instances. The browser and API share the same URL. Static assets can be promoted to the CDN.
+
+Vercel's Python function has a standard 500 MB uncompressed bundle limit. Verify the actual build and run both modes on the preview before publishing. See [FastAPI on Vercel](https://vercel.com/docs/frameworks/backend/fastapi) and [Python runtime](https://vercel.com/docs/functions/runtimes/python).
+
 ## Run for development
 
-From the repository root, install the separate deployment dependencies and start the server:
+From the repository root, install the deployment dependencies and start the development server:
 
 ```sh
 python -m pip install -r deployment/requirements.txt httpx pytest
@@ -21,30 +35,10 @@ python -m uvicorn deployment.app:app --host 127.0.0.1 --port 8000
 
 Open http://127.0.0.1:8000 and use the preloaded synthetic example. Tests: `python -m pytest deployment/check_app.py -q`.
 
-## Host online
-
-The simplest deployment is **one Docker web service**, rather than GitHub Pages plus a second API origin. No database, reverse proxy, or CORS configuration is necessary. GitHub Pages cannot execute the Python/OR-Tools engine.
-
-Example: [Render Docker web service](https://render.com/docs/docker).
-
-1. Create a Web Service linked to this repository and choose the deployment branch (main after approval).
-2. Select Docker, keep the root directory and build context at the repository root, and set Dockerfile Path to `deployment/Dockerfile`.
-3. Choose the free instance for demonstration only, if available, and set the health check path to `/health`.
-4. Deploy, then open the assigned HTTPS URL. The playground is at `/` and Swagger at `/docs`.
-
-The container listens on the host-provided `PORT` (8000 by default). Free hosting may sleep or incur cold starts, so it is not a production service. A hosting account must be connected to publish it.
-
-For another Docker-compatible provider, build from the repository root:
-
-```sh
-docker build -f deployment/Dockerfile -t ihub-playground .
-docker run --rm -p 8000:8000 ihub-playground
-```
-
 ## API and limits
 
-`POST /pack` takes `items`, `boxes`, and `config` using the maintained solver's field names. It returns `mode`, `api_elapsed_ms` (including isolated worker overhead) and the unmodified serialized `PackingResult` as `result`. Units are millimetres and kilograms. See the interactive schema for details.
+`POST /pack` takes `items`, `boxes`, and `config` using the maintained solver's field names. It returns `mode`, `api_elapsed_ms` (including Python call overhead) and the unmodified serialized `PackingResult` as `result`. Units are millimetres and kilograms. See the interactive schema for details.
 
-The app limits requests to 32 KiB and 24 physical items, eight carton types, 5 seconds of Best search and one in-flight solve per server process. Each worker is separately bounded to 25 seconds of elapsed time; a hard timeout returns HTTP 504 rather than inventing a packing result. Busy requests return 429. Invalid or infeasible requests return 422. These are demo constraints, not changes to the engine's capabilities.
+The app limits requests to 32 KiB, 24 physical items, eight carton types, 5 seconds of Best search and one in-flight solve per function instance. The Best search budget is not a hard elapsed deadline; the Vercel function itself has a 30-second maximum duration. The local development server does not enforce the platform timeout. Busy requests return 429. Invalid or infeasible requests return 422. These are demo constraints, not changes to the engine's capabilities.
 
-Only synthetic/example inputs should be submitted to a public demo. No database or persistent input storage is used. The demo is not hardened for production traffic; a production deployment would need authentication, ingress request limits, rate limiting, monitoring and capacity testing.
+Only synthetic/example inputs should be submitted to a public demo. No database or persistent input storage is used. This is not a production service; production use would need authentication, distributed rate limiting, monitoring and capacity testing.

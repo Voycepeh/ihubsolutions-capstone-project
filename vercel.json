@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "deployment/app.py": {
+      "maxDuration": 30,
+      "includeFiles": "{src/**,deployment/web/**}",
+      "excludeFiles": "{data/**,notebooks/**,benchmark_results/**,docs/**,tests/**,*.pptx,*.csv,deployment/check_app.py}"
+    }
+  }
+}

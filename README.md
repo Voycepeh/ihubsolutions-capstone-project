@@ -6,7 +6,7 @@ The package takes an order and carton catalogue, applies configurable packing ru
 
 ## Try the Solver Demo
 
-The [browser-based Solver Playground](deployment/README.md) provides editable order and carton inputs, a live FastAPI wrapper, Fast/Best results, and rotatable 3D packing. It can be hosted as a single Docker web service without changing the solver.
+The [browser-based Solver Playground](deployment/README.md) provides editable order and carton inputs, a live FastAPI wrapper, Fast/Best results, and rotatable 3D packing. It can be hosted as a single Vercel Python function without changing the solver.
 
 **Pick an order and inspect the packing recommendation.** The [interactive Solver Demo notebook](notebooks/Solver%20Demo.ipynb) loads the original sample order and its packing constraints, runs both **Fast** and **Best**, and places their recommendations alongside iHub's recorded result.
 

@@ -1,3 +1,4 @@
--r ../requirements.txt
+# Local demo and CI use the same runtime dependencies as pyproject.toml.
 fastapi>=0.115,<1
+ortools==9.10.4067
 uvicorn>=0.34,<1

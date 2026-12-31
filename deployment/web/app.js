@@ -31,11 +31,14 @@ function appendRow(target, value) {
     }
     input.dataset.field=field;input.setAttribute("aria-label",field);input.value=value[field];td.append(input);tr.append(td);
   }
-  const td=node("td"),b=node("button","×","remove");b.type="button";b.setAttribute("aria-label", "Remove row");b.onclick=()=>{tr.remove();updateUnits();};td.append(b);tr.append(td);$(target).append(tr);updateUnits();
+  const td=node("td"),b=node("button","×","remove");b.type="button";b.setAttribute("aria-label", "Remove row");b.onclick=()=>{tr.remove();updateUnits();markStale();};td.append(b);tr.append(td);$(target).append(tr);updateUnits();markStale();
 }
 function readRows(target){
   return Array.from($(target).rows).map(tr=>Object.fromEntries([...tr.querySelectorAll("input,select")].map(e=>[e.dataset.field,e.dataset.field==="Code"?e.value.trim():Number(e.value)])));
 }
+function markStale(){if(!running&&Object.keys(results).length)$("status").textContent="Inputs changed · solve again to refresh results.";}
+$("form").addEventListener("input",markStale);
+$("form").addEventListener("change",markStale);
 function updateUnits(){const n=readRows("items").reduce((s,i)=>s+i.Quantity,0);$("units").textContent=n+" physical items / 24 maximum";}
 function reset(){
   if(running)return;
@@ -93,7 +96,7 @@ function render(){
   for(const [mode,data] of Object.entries(results)){
     const r=data.result,m=r.metrics,c=node("div",undefined,"metric");
     c.append(node("h3",mode.toUpperCase()),node("div",fmt(m.box_count,0)+" "+(m.box_count===1?"carton":"cartons"),"number"));
-    for(const [a,b,cls] of [["Utilisation",fmt(m.overall_utilization_pct)+"%"],["Solver time",fmt(r.runtime_ms,2)+" ms"],["API time",fmt(data.api_elapsed_ms,2)+" ms"],["Validation",r.validation.valid?"Passed":"Failed",r.validation.valid?"valid":"invalid"],["Search",r.search_status.replaceAll("_"," ")]]){
+    for(const [a,b,cls] of [["External fill",fmt(m.overall_utilization_pct)+"%"],["Carton volume",fmt(m.total_external_box_volume/1000000,2)+" L"],["Solver time",fmt(r.runtime_ms,2)+" ms"],["API time",fmt(data.api_elapsed_ms,2)+" ms"],["Validation",r.validation.valid?"Passed":"Failed",r.validation.valid?"valid":"invalid"],["Search",r.search_status.replaceAll("_"," ")]]){
       const row=node("div",undefined,"statline");row.append(node("span",a),node("strong",b,cls));c.append(row);
     }
     if(mode==="best"){const row=node("div",undefined,"statline");row.append(node("span","Optimality"),node("strong",r.optimality_proven?"Proven":"Not proven"));c.append(row);}
@@ -121,7 +124,7 @@ function renderDetails(){
   }
   const scroll=node("div",undefined,"table-scroll"),tbl=node("table",undefined,"detail-table"),head=node("thead"),hr=node("tr");
   ["Item","XYZ position (mm)","Packed size (mm)"].forEach(v=>hr.append(node("th",v)));head.append(hr);tbl.append(head);
-  const body=node("tbody");for(const p of b.placements){const tr=node("tr");const o=p.orientation,q=p.position;[p.item_instance_id,[q.x,q.y,q.z].map(x=>fmt(x)).join(", "),[o.length,o.width,o.height].map(x=>fmt(x)).join(" × ")].forEach(s=>tr.append(node("td",s)));body.append(tr);}tbl.append(body);scroll.append(tbl);target.append(scroll);
+  const body=node("tbody");for(const p of b.placements){const tr=node("tr");const o=p.orientation,q=p.position;[p.item_instance_id,[q.x,q.y,q.z].map(x=>fmt(x)).join(", "),[o.length,o.width,o.height].map(x=>fmt(x)).join(" × ")].forEach(s=>tr.append(node("td",s)));body.append(tr);}tbl.append(body);scroll.append(tbl);const panel=node("details",undefined,"placements");panel.append(node("summary","Item placements ("+b.placements.length+")"),scroll);target.append(panel);
 }
 // Rotatable orthographic projection of the exact XYZ/orientation returned by the solver.
 const canvas=$("scene"),ctx=canvas.getContext("2d");

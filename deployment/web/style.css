@@ -2,3 +2,5 @@
 
 #items select{min-width:80px}.detail-table{table-layout:fixed;min-width:0}.detail-table th,.detail-table td{width:33.333%;overflow-wrap:anywhere}.detail-table td:last-child{width:33.333%}.placements{margin-top:12px}.placements summary{font-size:12px}.placements .detail-table{margin-top:8px}
 @media(max-width:520px){.table-scroll{padding-bottom:5px}.detail-table{font-size:11px}}
+
+.comparison{margin:12px 0 0;border:1px solid #bbdfce;background:#eaf8ef;color:#17653d;padding:10px 12px;border-radius:8px;font-size:13px;font-weight:700}.comparison[hidden]{display:none}

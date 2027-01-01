@@ -5,9 +5,9 @@ A browser-based demonstration of the final packing solver. The same-origin HTML/
 ## Features
 
 1. Edit synthetic order items, box catalogue and packing configuration.
-2. Call Fast, Best, or both with the same inputs.
+2. Call Fast, Best, or both with the same inputs. The synthetic default contains five SKUs and nine physical items, with actual v2 Box2 and Box4 carton dimensions. It shows Fast requiring three cartons and Best proving that two suffice under the unchanged default packing rules.
 3. Inspect carton counts, utilization, solver runtime, API time, validation, proof status and per-carton XYZ placements.
-4. Rotate the 3D packing view, switch cartons and inspect actual request/response JSON.
+4. Rotate the 3D packing view, view all cartons together or switch to an individual carton and inspect actual request/response JSON.
 5. Use interactive OpenAPI documentation at `/docs`.
 
 ## Deploy to Vercel

@@ -58,3 +58,30 @@ def test_physical_quantity_limit_and_missing_fields():
 def test_request_body_limit():
     response = client.post("/pack", content=b" " * 33_000, headers={"Content-Type": "application/json"})
     assert response.status_code == 413
+
+
+def test_seeded_playground_example_uses_actual_cartons_and_best_saves_one():
+    """The exact browser seed should illustrate the benefit against the same rules."""
+    import json
+    import re
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parent.parent
+    js = (root / "deployment/web/app.js").read_text()
+    items = json.loads(re.search(r"const initialItems = (\[.*?\]);", js, re.S).group(1))
+    boxes = json.loads(re.search(r"const initialBoxes = (\[.*?\]);", js, re.S).group(1))
+    catalogue = json.loads((root / "data/raw/data_samples_v2.json").read_text())[0]["input"]["Bins"]["BinsList"]
+    assert boxes == [b for b in catalogue if b["Code"] in ("Box2", "Box4")]
+    assert sum(i["Quantity"] for i in items) == 9
+    outcomes = {}
+    for mode in ("fast", "best"):
+        response = client.post("/pack", json={"items": items, "boxes": boxes, "config": {"mode": mode}})
+        assert response.status_code == 200, response.text
+        result = response.json()["result"]
+        assert result["validation"]["valid"]
+        assert result["metrics"]["packed_item_count"] == 9
+        assert result["metrics"]["unpacked_item_count"] == 0
+        outcomes[mode] = result
+    assert outcomes["fast"]["metrics"]["box_count"] == 3
+    assert outcomes["best"]["metrics"]["box_count"] == 2
+    assert outcomes["best"]["optimality_proven"]

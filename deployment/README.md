@@ -1,5 +1,7 @@
 # iHub Solver Playground
 
+**[Launch the live playground](https://ihub-solver-playground.vercel.app/)** · [API reference](https://ihub-solver-playground.vercel.app/docs)
+
 A browser-based demonstration of the final packing solver. The same-origin HTML/CSS/JavaScript interface and FastAPI endpoint are hosted together as a Vercel Python function. Each request calls the maintained `bin_packing_3d.solve_order()` directly in memory, without duplicating packing rules, modifying the engine, running a separate service, or storing input data.
 
 ## Features
@@ -11,6 +13,8 @@ A browser-based demonstration of the final packing solver. The same-origin HTML/
 5. Use interactive OpenAPI documentation at `/docs`.
 
 ## Deploy to Vercel
+
+The current public demo is deployed to its own Vercel project, `ihub-solver-playground`. It was deployed by uploading runtime source files directly; automatic GitHub deployments are not configured. The following instructions are for setting up Git-connected deployments if desired.
 
 The repository includes `pyproject.toml` specifying the Vercel entrypoint, Python 3.12 (compatible with the pinned OR-Tools release), and only the runtime dependencies required by the playground. Existing notebook dependencies in the root `requirements.txt` are unchanged.
 

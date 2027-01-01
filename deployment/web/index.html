@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Interactive demo of the iHub 3D bin packing solver.">
+<title>iHub | Packing Solver</title><link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="/"><span class="mark">◈</span><span>iHub <b>Carton Solver</b></span></a><nav><a href="#playground" aria-current="page">Playground</a><a href="https://github.com/Voycepeh/ihubsolutions-capstone-project/tree/main/docs">Documentation</a><a href="/docs">API Reference</a><a href="https://github.com/Voycepeh/ihubsolutions-capstone-project">GitHub ↗</a></nav></header>
+<main id="playground">
+<section class="intro"><div><div class="eyebrow">NUS Industry 4.0 · Capstone</div><h1>3D packing playground</h1><p>Configure an order, compare Fast and Best, and inspect the actual validated carton placements.</p></div><button id="reset" class="secondary">Reset example</button></section>
+<div class="workspace">
+<form id="form" class="inputs">
+<section class="panel"><div class="heading"><div><h2>Order items</h2><p>Synthetic example · dimensions in mm · weight in kg</p></div><button type="button" class="secondary" id="add-item">+ Item</button></div>
+<div class="table-scroll"><table><thead><tr><th>SKU</th><th>L</th><th>W</th><th>H</th><th>kg</th><th>Qty</th><th>Rotate</th><th></th></tr></thead><tbody id="items"></tbody></table></div><div class="small" id="units"></div></section>
+<section class="panel"><div class="heading"><div><h2>Carton catalogue</h2><p>Actual iHub v2 catalogue · two example types</p></div><button type="button" class="secondary" id="add-box">+ Carton</button></div>
+<div class="table-scroll"><table><thead><tr><th>Code</th><th>L</th><th>W</th><th>H</th><th>Max kg</th><th></th></tr></thead><tbody id="boxes"></tbody></table></div></section>
+<section class="panel"><div class="heading"><div><h2>Packing rules</h2><p>Editable business constraints</p></div></div>
+<div class="fields"><label>Normal fill limit (%)<input id="normal-fill" type="number" min="0.01" max="100" step="any" value="100" required></label><label>High item count threshold<input id="threshold" type="number" min="0" max="24" value="6" required></label><label>High count fill limit (%)<input id="high-fill" type="number" min="0.01" max="100" step="any" value="70" required></label><label>Best search budget (ms)<input id="budget" type="number" min="1" max="5000" value="5000" required></label></div>
+<label class="buffer-title">Carton clearance (mm)</label><div class="fields three"><label>Length<input id="buffer-l" type="number" min="0" max="3000" step="any" value="0" required></label><label>Width<input id="buffer-w" type="number" min="0" max="3000" step="any" value="0" required></label><label>Height<input id="buffer-h" type="number" min="0" max="3000" step="any" value="6" required></label></div>
+<div class="actions"><label>Solver mode<select id="mode"><option value="both">Compare Fast and Best</option><option value="fast">Fast</option><option value="best">Best</option></select></label><button type="submit" class="primary" id="solve">Solve order →</button></div><p class="small">Demo limit: 24 physical items, 8 carton types, 5 s Best search budget.</p>
+</section></form>
+<section class="outputs" aria-live="polite">
+<div class="panel result-panel"><div class="heading"><div><h2>Packing results</h2><p id="status">Run the solver to see live results.</p></div></div><div id="metrics" class="metrics"></div><p id="comparison" class="comparison" hidden></p><div id="error" role="alert" hidden></div>
+<div class="viewer-toolbar"><div id="tabs" class="tabs"></div><select id="carton-select" aria-label="Selected carton" disabled><option>Carton</option></select></div>
+<div class="viewer"><canvas id="scene" aria-label="Rotatable 3D packing visualization"></canvas><div id="empty" class="empty"><span class="empty-icon">◇</span><strong>Ready to pack</strong><span>Your carton recommendation appears here.</span></div></div>
+<div class="view-controls"><label>Rotate view <input id="angle" type="range" min="-180" max="180" value="35" disabled></label><span id="view-info" class="small">Drag the view to rotate</span></div><div id="legend" class="legend"></div>
+<div id="details"></div></div>
+<div class="panel"><div class="heading"><div><h2>API inspector</h2><p>Real HTTP requests and solver responses</p></div><button class="secondary" id="download" disabled>Download JSON</button></div><details><summary>Request JSON</summary><pre id="request-json">No request yet.</pre></details><details><summary>Response JSON</summary><pre id="response-json">No response yet.</pre></details></div>
+</section></div>
+<footer>Demonstration only · Synthetic example inputs · No production data or database</footer>
+</main></body></html>

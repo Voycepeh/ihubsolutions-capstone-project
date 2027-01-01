@@ -6,6 +6,24 @@ The package takes an order and carton catalogue, applies configurable packing ru
 
 ## Try the Solver Demo
 
+**[Launch the live Solver Playground →](https://ihub-solver-playground.vercel.app/)**
+
+No installation or notebook setup required. Select **Solve order** to compare Fast and Best on the preloaded synthetic order: five SKUs, nine physical items, two actual iHub v2 carton types (Box2 and Box4), and the existing packing defaults.
+
+| Result | Fast | Best |
+| --- | ---: | ---: |
+| Cartons | 3 | **2** |
+| External volumetric utilization | 52.4% | **62.9%** |
+| Total carton volume | 31.80 L | **26.52 L** |
+| Validation | Passed | Passed |
+| Optimality | Heuristic | Proven |
+
+Best uses **33% fewer cartons** for this illustrative order. Edit items, carton sizes and packing rules, then inspect all cartons in the rotatable 3D view or explore the actual API request and response. This selected synthetic example illustrates optimization quality, not aggregate benchmark performance.
+
+[Live API reference](https://ihub-solver-playground.vercel.app/docs) · [Deployment and local development guide](deployment/README.md)
+
+### Notebook demo
+
 **Pick an order and inspect the packing recommendation.** The [interactive Solver Demo notebook](notebooks/Solver%20Demo.ipynb) loads the original sample order and its packing constraints, runs both **Fast** and **Best**, and places their recommendations alongside iHub's recorded result.
 
 Open the notebook, run the setup cells, then change one value:

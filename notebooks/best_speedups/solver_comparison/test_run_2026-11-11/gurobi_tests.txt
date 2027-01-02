@@ -1,0 +1,21 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0 -- python.exe
+rootdir: <repo>
+configfile: pytest.ini
+plugins: platformdirs-4.12.3, anyio-4.15.1
+collecting ... collected 11 items
+
+tests/test_gurobi_backend.py::test_gurobi_proves_same_cartons_as_cp_sat[none-fill_cap_mix] PASSED [  9%]
+tests/test_gurobi_backend.py::test_gurobi_proves_same_cartons_as_cp_sat[none-greedy_trap] PASSED [ 18%]
+tests/test_gurobi_backend.py::test_gurobi_proves_same_cartons_as_cp_sat[none-identical_cartons] PASSED [ 27%]
+tests/test_gurobi_backend.py::test_gurobi_proves_same_cartons_as_cp_sat[none-identical_items] PASSED [ 36%]
+tests/test_gurobi_backend.py::test_gurobi_proves_same_cartons_as_cp_sat[none-impossible_pair] PASSED [ 45%]
+tests/test_gurobi_backend.py::test_gurobi_proves_same_cartons_as_cp_sat[all-fill_cap_mix] PASSED [ 54%]
+tests/test_gurobi_backend.py::test_gurobi_proves_same_cartons_as_cp_sat[all-greedy_trap] PASSED [ 63%]
+tests/test_gurobi_backend.py::test_gurobi_proves_same_cartons_as_cp_sat[all-identical_cartons] PASSED [ 72%]
+tests/test_gurobi_backend.py::test_gurobi_proves_same_cartons_as_cp_sat[all-identical_items] PASSED [ 81%]
+tests/test_gurobi_backend.py::test_gurobi_proves_same_cartons_as_cp_sat[all-impossible_pair] PASSED [ 90%]
+tests/test_gurobi_backend.py::test_gurobi_layout_is_exact_and_recorded PASSED [100%]
+
+- generated xml file: <repo>\notebooks\solver_comparison\test_run_2026-11-11\gurobi_tests.xml -
+============================= 11 passed in 6.45s ==============================

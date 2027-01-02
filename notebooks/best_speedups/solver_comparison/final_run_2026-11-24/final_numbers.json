@@ -1,0 +1,434 @@
+{
+ "runs": 3,
+ "orders": [
+  1889
+ ],
+ "variants": {
+  "cpsat_reuse": {
+   "median_ms": 2.0,
+   "mean_ms": 21.83,
+   "p95_ms": 111.4,
+   "total_s": 41.23,
+   "not_proven": 1.0,
+   "objective_differs": 0.0
+  },
+  "gurobi_reuse": {
+   "median_ms": 1.94,
+   "mean_ms": 44.33,
+   "p95_ms": 172.88,
+   "total_s": 83.75,
+   "not_proven": 3.0,
+   "objective_differs": 0.0
+  },
+  "cplex_reuse": {
+   "median_ms": 2.03,
+   "mean_ms": 46.58,
+   "p95_ms": 187.1,
+   "total_s": 87.99,
+   "not_proven": 3.0,
+   "objective_differs": 0.0
+  },
+  "cpsat_solve": {
+   "median_ms": 29.79,
+   "mean_ms": 48.46,
+   "p95_ms": 165.66,
+   "total_s": 91.54,
+   "not_proven": 1.0,
+   "objective_differs": 0.0
+  },
+  "gurobi_solve": {
+   "median_ms": 9.33,
+   "mean_ms": 52.78,
+   "p95_ms": 174.9,
+   "total_s": 99.71,
+   "not_proven": 3.0,
+   "objective_differs": 0.0
+  },
+  "cplex_solve": {
+   "median_ms": 22.64,
+   "mean_ms": 68.79,
+   "p95_ms": 225.16,
+   "total_s": 129.94,
+   "not_proven": 3.0,
+   "objective_differs": 0.0
+  }
+ },
+ "variant_ranges": {
+  "cpsat_reuse": {
+   "median_ms": [
+    1.98,
+    3.35
+   ],
+   "mean_ms": [
+    21.19,
+    34.38
+   ],
+   "p95_ms": [
+    96.38,
+    164.92
+   ],
+   "total_s": [
+    40.03,
+    64.95
+   ],
+   "not_proven": [
+    1.0,
+    1.0
+   ],
+   "objective_differs": [
+    0.0,
+    0.0
+   ]
+  },
+  "gurobi_reuse": {
+   "median_ms": [
+    1.94,
+    3.27
+   ],
+   "mean_ms": [
+    43.23,
+    69.18
+   ],
+   "p95_ms": [
+    167.75,
+    294.64
+   ],
+   "total_s": [
+    81.66,
+    130.67
+   ],
+   "not_proven": [
+    3.0,
+    4.0
+   ],
+   "objective_differs": [
+    0.0,
+    0.0
+   ]
+  },
+  "cplex_reuse": {
+   "median_ms": [
+    2.01,
+    3.32
+   ],
+   "mean_ms": [
+    45.27,
+    71.26
+   ],
+   "p95_ms": [
+    184.75,
+    321.21
+   ],
+   "total_s": [
+    85.51,
+    134.61
+   ],
+   "not_proven": [
+    3.0,
+    4.0
+   ],
+   "objective_differs": [
+    0.0,
+    0.0
+   ]
+  },
+  "cpsat_solve": {
+   "median_ms": [
+    28.95,
+    49.87
+   ],
+   "mean_ms": [
+    45.86,
+    76.52
+   ],
+   "p95_ms": [
+    149.41,
+    262.11
+   ],
+   "total_s": [
+    86.63,
+    144.55
+   ],
+   "not_proven": [
+    1.0,
+    1.0
+   ],
+   "objective_differs": [
+    0.0,
+    0.0
+   ]
+  },
+  "gurobi_solve": {
+   "median_ms": [
+    9.11,
+    15.53
+   ],
+   "mean_ms": [
+    50.95,
+    82.32
+   ],
+   "p95_ms": [
+    171.38,
+    296.04
+   ],
+   "total_s": [
+    96.25,
+    155.51
+   ],
+   "not_proven": [
+    3.0,
+    4.0
+   ],
+   "objective_differs": [
+    0.0,
+    0.0
+   ]
+  },
+  "cplex_solve": {
+   "median_ms": [
+    22.16,
+    37.47
+   ],
+   "mean_ms": [
+    65.61,
+    105.06
+   ],
+   "p95_ms": [
+    188.79,
+    325.07
+   ],
+   "total_s": [
+    123.94,
+    198.46
+   ],
+   "not_proven": [
+    3.0,
+    4.0
+   ],
+   "objective_differs": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "answers": {
+  "cpsat": {
+   "INFEASIBLE": 11.875141732283465,
+   "FEASIBLE": 39.61046980932203
+  },
+  "gurobi": {
+   "INFEASIBLE": 44.215537242472266,
+   "FEASIBLE": 28.067384941675506
+  },
+  "cplex": {
+   "INFEASIBLE": 47.281699842022114,
+   "FEASIBLE": 43.67029851537646
+  }
+ },
+ "answer_counts": {
+  "cpsat": {
+   "INFEASIBLE": 635,
+   "FEASIBLE": 1888
+  },
+  "gurobi": {
+   "INFEASIBLE": 631,
+   "FEASIBLE": 1886
+  },
+  "cplex": {
+   "INFEASIBLE": 633,
+   "FEASIBLE": 1886
+  }
+ },
+ "fastest": {
+  "cpsat": 100,
+  "gurobi": 1730,
+  "cplex": 59
+ },
+ "timeouts": {
+  "run1": {
+   "cpsat_reuse": [
+    1455
+   ],
+   "gurobi_reuse": [
+    31,
+    1455,
+    1652
+   ],
+   "cplex_reuse": [
+    31,
+    1455,
+    1652
+   ],
+   "cpsat_solve": [
+    1455
+   ],
+   "gurobi_solve": [
+    31,
+    1455,
+    1652
+   ],
+   "cplex_solve": [
+    31,
+    1455,
+    1652
+   ]
+  },
+  "run2": {
+   "cpsat_reuse": [
+    1455
+   ],
+   "gurobi_reuse": [
+    31,
+    1455,
+    1652
+   ],
+   "cplex_reuse": [
+    31,
+    1455,
+    1652
+   ],
+   "cpsat_solve": [
+    1455
+   ],
+   "gurobi_solve": [
+    31,
+    1455,
+    1652
+   ],
+   "cplex_solve": [
+    31,
+    1455,
+    1652
+   ]
+  },
+  "run3": {
+   "cpsat_reuse": [
+    1455
+   ],
+   "gurobi_reuse": [
+    31,
+    459,
+    1455,
+    1652
+   ],
+   "cplex_reuse": [
+    31,
+    459,
+    1455,
+    1652
+   ],
+   "cpsat_solve": [
+    1455
+   ],
+   "gurobi_solve": [
+    31,
+    459,
+    1455,
+    1652
+   ],
+   "cplex_solve": [
+    31,
+    459,
+    1455,
+    1652
+   ]
+  }
+ },
+ "order31": {
+  "run1": {
+   "cpsat_reuse": {
+    "boxes": "Box8,Box9",
+    "ms": 276.669
+   },
+   "gurobi_reuse": {
+    "boxes": "Box4,Box4,Box9",
+    "ms": 5004.378
+   },
+   "cplex_reuse": {
+    "boxes": "Box4,Box4,Box9",
+    "ms": 5002.994
+   },
+   "cpsat_solve": {
+    "boxes": "Box8,Box9",
+    "ms": 199.852
+   },
+   "gurobi_solve": {
+    "boxes": "Box4,Box4,Box9",
+    "ms": 4992.16
+   },
+   "cplex_solve": {
+    "boxes": "Box4,Box4,Box9",
+    "ms": 5009.814
+   }
+  },
+  "run2": {
+   "cpsat_reuse": {
+    "boxes": "Box8,Box9",
+    "ms": 291.976
+   },
+   "gurobi_reuse": {
+    "boxes": "Box4,Box4,Box9",
+    "ms": 4999.235
+   },
+   "cplex_reuse": {
+    "boxes": "Box4,Box4,Box9",
+    "ms": 5000.731
+   },
+   "cpsat_solve": {
+    "boxes": "Box8,Box9",
+    "ms": 199.254
+   },
+   "gurobi_solve": {
+    "boxes": "Box4,Box4,Box9",
+    "ms": 4997.534
+   },
+   "cplex_solve": {
+    "boxes": "Box4,Box4,Box9",
+    "ms": 5001.4
+   }
+  },
+  "run3": {
+   "cpsat_reuse": {
+    "boxes": "Box8,Box9",
+    "ms": 361.192
+   },
+   "gurobi_reuse": {
+    "boxes": "Box4,Box4,Box9",
+    "ms": 5004.251
+   },
+   "cplex_reuse": {
+    "boxes": "Box4,Box4,Box9",
+    "ms": 5009.44
+   },
+   "cpsat_solve": {
+    "boxes": "Box8,Box9",
+    "ms": 351.885
+   },
+   "gurobi_solve": {
+    "boxes": "Box4,Box4,Box9",
+    "ms": 5006.396
+   },
+   "cplex_solve": {
+    "boxes": "Box4,Box4,Box9",
+    "ms": 5000.276
+   }
+  }
+ },
+ "production_mean_per_run": {
+  "run1": {
+   "cpsat": 21.19,
+   "gurobi": 43.23,
+   "cplex": 45.27
+  },
+  "run2": {
+   "cpsat": 21.83,
+   "gurobi": 44.33,
+   "cplex": 46.58
+  },
+  "run3": {
+   "cpsat": 34.38,
+   "gurobi": 69.18,
+   "cplex": 71.26
+  }
+ }
+}

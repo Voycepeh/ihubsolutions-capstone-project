@@ -1,0 +1,7 @@
+variant,runs,median_ms,mean_ms,p95_ms,total_s,not_proven,objective_differs
+cpsat_reuse,3,2.0,21.83,111.4,41.23,1.0,0.0
+gurobi_reuse,3,1.94,44.33,172.88,83.75,3.0,0.0
+cplex_reuse,3,2.03,46.58,187.1,87.99,3.0,0.0
+cpsat_solve,3,29.79,48.46,165.66,91.54,1.0,0.0
+gurobi_solve,3,9.33,52.78,174.9,99.71,3.0,0.0
+cplex_solve,3,22.64,68.79,225.16,129.94,3.0,0.0

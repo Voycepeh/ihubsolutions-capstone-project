@@ -1,0 +1,11 @@
+usable_volume_l,units,fill_limit_pct,variant,cartons,best_status,proven,cp_sat_status,runtime_ms,error
+90.0,2,100,delivered,TEST,optimal,True,OPTIMAL,2.6,
+90.0,2,100,overflow fix only,TEST,optimal,True,OPTIMAL,2.2,
+93.0,2,100,delivered,,TypeError,False,,,__le__(): incompatible function arguments. The following argument types are supported:
+93.0,2,100,overflow fix only,TEST,optimal,True,OPTIMAL,2.1,
+96.0,2,100,delivered,,TypeError,False,,,__le__(): incompatible function arguments. The following argument types are supported:
+96.0,2,100,overflow fix only,TEST,optimal,True,OPTIMAL,2.2,
+130.0,8,70,delivered,TEST,optimal,True,OPTIMAL,20.9,
+130.0,8,70,overflow fix only,TEST,optimal,True,OPTIMAL,20.8,
+134.0,8,70,delivered,,TypeError,False,,,__le__(): incompatible function arguments. The following argument types are supported:
+134.0,8,70,overflow fix only,TEST,optimal,True,OPTIMAL,20.1,

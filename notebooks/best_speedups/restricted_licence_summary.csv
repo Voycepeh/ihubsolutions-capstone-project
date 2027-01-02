@@ -1,0 +1,5 @@
+variant,orders,median_ms,mean_ms,p95_ms,max_ms,total_s,not_proven,objective_differs
+cpsat_reuse,1992,1.64,18.01,77.95,5004.91,35.88,1,0
+gurobi_reuse,1992,1.62,35.27,127.9,5006.22,70.25,3,0
+cpsat_solve,1992,22.97,53.27,164.3,5003.78,106.11,1,0
+gurobi_solve,1992,7.02,52.99,242.67,5011.4,105.56,3,0

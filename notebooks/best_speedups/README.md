@@ -1,24 +1,19 @@
-# Overflow check, 22 December 2026
+# Final code testing (6 December 2026)
 
-Shows how the int64 overflow in Best's fill constraint appears, and what changes with the fix.
-Run it from the repository root (about one minute):
+Run on the 6Dec repository after restoring the 88 `notebooks/best_speedups/` files missing from the upload.
+Windows 11, Python 3.13.15, OR-Tools 9.15, Gurobi 13.0.3 (restricted licence), CPLEX 22.2 Community.
 
-    python notebooks/best_speedups/overflow_check/check_overflow.py
+| Check | Result |
+|---|---|
+| Full test suite: `python -m pytest` (`full_suite.txt`, `full_suite.xml`) | **147 passed**, 0 skipped, 0 failed (25 s) |
+| Project tests only (`tests/`), before the restore | 84 passed |
+| Solver guardrail simulation (`notebooks/Simulated Rule Proof.ipynb`, code cells run as a script) | **6/6 scenarios pass in both Fast and Best** |
+| Speed-up benchmark, 5-order smoke run (run from a scratch copy so saved results stay untouched) | Runs; same cartons at every stage |
+| Three-way solver benchmark `--with-cplex --limit 5` | Runs; CP-SAT, Gurobi and CPLEX agree |
+| py3dbp baseline `--limit 5` | Runs; 5/5 valid |
+| `run_scaling.py`, `plot_speedups.py`, deck builders | Import and run |
 
-## Result
+Tests per file: `tests/` 84 (rules 39, engine 12, built-in strategies 12, validate 9, registry 3, benchmark comparison 3, trace 2, visualize 2, display 1, benchmark leakage 1);
+`notebooks/best_speedups/tests/` 63 (speed-ups 37, Gurobi 11, CPLEX 11, py3dbp 3, overflow 1).
 
-* **Large orders.** Orders 94, 821, 900, 1116, 1229 and 1245 hold more than about 46 L of items. In the
-  delivered package CP-SAT returns `MODEL_INVALID` for each, and Best reports `time_limit` with Fast's plan.
-* **With the overflow fix only** (all five speed-ups off), all six were proven in all three runs, the slowest in
-  2.2 s. Order 821 improves from Box4 + Box9 + Box9 to Box2 + Box9 + Box9. The other five keep Fast's cartons.
-* **Order 1455** is a real time-out (`UNKNOWN` after five seconds) with and without the fix.
-* **Large cartons.** Above about 92 L usable volume at 100% fill, or 132 L at 70%, the delivered Best raises a
-  `TypeError`. The fixed version solves the same cartons.
-
-## Limits
-
-* Eight orders and five test cartons were run, not all 2,000 orders.
-* Proof within five seconds depends on machine load. In a first single run, made while other tasks were using the PC,
-  orders 821, 1229 and 1245 passed five seconds with the fix and returned Fast's plan. `MODEL_INVALID` appeared in every run.
-
-Files: `orders.csv`, `cartons.csv`, `versions.txt`.
+Not rerun: the full 2,000-order benchmarks (results unchanged since the code is unchanged). The 111 largest orders still cannot run with Gurobi/CPLEX until the academic licences are activated.
